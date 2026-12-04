@@ -241,7 +241,12 @@ fn read_trim<P: AsRef<Path>>(p: P) -> Result<String> {
 fn parse_os_release(s: &str) -> HashMap<String, String> {
     s.lines()
         .filter_map(|l| l.split_once('='))
-        .map(|(k,v)| (k.to_string(), v.trim_matches('"').to_string()))
+        .map(|(k,v)| {
+            (
+                k.to_string(),
+                v.trim_matches(|c| c == '"' || c == '\'').to_string(),
+            )
+        })
         .collect()
 }
 
