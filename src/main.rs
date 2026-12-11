@@ -144,7 +144,7 @@ fn load_config() -> Config {
     if let Some(p) = config_path {
         let toml_str = r##"# novafetch configuration
 
-# Name shown in the header. Defaults to the $USER environment variable.
+# Name shown in the header. Defaults to your account's full name, falling back to $USER.
 # name = "jerry"
 
 # Allow external commands for shell version, git info, packages, etc.
@@ -1212,6 +1212,13 @@ fn module_gpu(allow: bool) -> Result<Vec<Line>> {
     Ok(module_gpu_sysfs())
 }
 
+fn full_name() -> Option<String> {
+    let user = nix::unistd::User::from_uid(nix::unistd::Uid::current()).ok()??;
+    let gecos = user.gecos.to_string_lossy();
+    let name = gecos.split(',').next()?.trim();
+    (!name.is_empty()).then(|| name.to_string())
+}
+
 fn main() -> Result<()> {
     let cfg = load_config();
     let allow_exec = cfg.allow_exec.unwrap_or(true);
@@ -1231,6 +1238,7 @@ fn main() -> Result<()> {
         .map(str::trim)
         .filter(|n| !n.is_empty())
         .map(String::from)
+        .or_else(full_name)
         .or_else(|| env::var("USER").ok())
         .unwrap_or_else(|| "user".into());
 

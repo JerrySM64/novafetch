@@ -33,7 +33,7 @@ Example `config.toml`:
 ```
 # novafetch configuration
 
-# Name shown in the header. Defaults to the $USER environment variable.
+# Name shown in the header. Defaults to your account's full name, falling back to $USER.
 # name = "jerry"
 
 # Allow external commands for shell version, git info, packages, etc.

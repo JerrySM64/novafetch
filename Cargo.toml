@@ -6,9 +6,9 @@ edition = "2024"
 [dependencies]
 anyhow = "1.0.105"
 dirs = "7.0.0"
-nix = { version = "0.32.0", features = ["fs", "socket"] }
-serde = { version = "1.0.229", features = ["derive"] }
-serde_derive = "1.0.229"
+nix = { version = "0.32.0", features = ["fs", "socket", "user"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_derive = "1.0.230"
 toml = "1.2.3"
-chrono = "0.4.45"
+chrono = "0.4.46"
 unicode-width = "0.2.3"
